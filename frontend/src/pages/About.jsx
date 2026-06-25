@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ShieldCheck, Sparkles, Trophy, Heart, Handshake, Zap, Users, Award, Truck, BadgeCheck, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import useSEO from "@/hooks/useSEO";
 
 const aboutImage = "https://images.unsplash.com/photo-1686100511433-4691a531af33?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBjb3Jwb3JhdGUlMjBvZmZpY2V8ZW58MHx8fHwxNzgyMzY5NTk1fDA&ixlib=rb-4.1.0&q=85";
 
@@ -23,6 +24,11 @@ const trust = [
 ];
 
 export default function About() {
+  useSEO({
+    title: "About Vistara Gifts | Trusted Corporate Gifting Company India",
+    description: "Vistara Gifts is a trusted B2B corporate gifting partner offering premium customized gifts, employee welcome kits and branded merchandise. Quality, innovation, reliability — pan India.",
+    canonicalPath: "/about",
+  });
   return (
     <div data-testid="page-about">
       {/* Hero */}

@@ -1,6 +1,12 @@
 import LegalLayout from "@/components/LegalLayout";
+import useSEO from "@/hooks/useSEO";
 
 export default function Privacy() {
+  useSEO({
+    title: "Privacy Policy | Vistara Gifts",
+    description: "How Vistara Gifts collects, uses, stores and protects your personal information.",
+    canonicalPath: "/privacy-policy",
+  });
   return (
     <LegalLayout
       eyebrow="Legal"

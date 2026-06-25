@@ -7,7 +7,7 @@ const socials = [
   { Icon: Instagram, href: "https://www.instagram.com/vistaragifts", label: "Instagram", testId: "social-instagram" },
   { Icon: Facebook, href: "https://www.facebook.com/vistaragifts", label: "Facebook", testId: "social-facebook" },
   { Icon: Youtube, href: "https://www.youtube.com/@vistaragifts", label: "YouTube", testId: "social-youtube" },
-  { Icon: MessageCircle, href: "https://wa.me/919876543210", label: "WhatsApp", testId: "social-whatsapp" },
+  { Icon: MessageCircle, href: "https://wa.me/919967615796", label: "WhatsApp", testId: "social-whatsapp" },
 ];
 
 export default function Footer() {
@@ -73,11 +73,11 @@ export default function Footer() {
           <ul className="space-y-3 text-sm text-white/70">
             <li className="flex items-start gap-3">
               <Phone className="w-4 h-4 text-[#D4AF37] mt-0.5" />
-              <a href="tel:+919876543210" data-testid="footer-phone" className="hover:text-[#D4AF37] transition-colors">+91 98765 43210</a>
+              <a href="tel:+919967615796" data-testid="footer-phone" className="hover:text-[#D4AF37] transition-colors">+91 99676 15796</a>
             </li>
             <li className="flex items-start gap-3">
               <Mail className="w-4 h-4 text-[#D4AF37] mt-0.5" />
-              <a href="mailto:info@vistaragifts.com" data-testid="footer-email" className="hover:text-[#D4AF37] transition-colors">info@vistaragifts.com</a>
+              <a href="mailto:connect@vistaragifts.com" data-testid="footer-email" className="hover:text-[#D4AF37] transition-colors">connect@vistaragifts.com</a>
             </li>
             <li className="flex items-start gap-3">
               <MapPin className="w-4 h-4 text-[#D4AF37] mt-0.5" />

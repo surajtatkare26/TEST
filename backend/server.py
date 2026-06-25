@@ -1,14 +1,17 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
+import asyncio
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
+
+import resend
 
 
 ROOT_DIR = Path(__file__).parent
@@ -18,8 +21,18 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
+# Resend config
+RESEND_API_KEY = os.environ.get('RESEND_API_KEY', '').strip()
+SENDER_EMAIL = os.environ.get('SENDER_EMAIL', 'onboarding@resend.dev').strip()
+NOTIFICATION_EMAIL = os.environ.get('NOTIFICATION_EMAIL', '').strip()
+if RESEND_API_KEY:
+    resend.api_key = RESEND_API_KEY
+
 app = FastAPI(title="Vistara Gifts API")
 api_router = APIRouter(prefix="/api")
+
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
 
 # ---------- Models ----------
@@ -32,7 +45,7 @@ class ContactSubmission(BaseModel):
     email: EmailStr
     phone: str
     requirement_details: str
-    source: str = "contact"  # contact | quote
+    source: str = "contact"
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
@@ -45,6 +58,61 @@ class ContactSubmissionCreate(BaseModel):
     source: Optional[str] = "contact"
 
 
+def _build_email_html(s: ContactSubmission) -> str:
+    label = "Quote Request" if s.source == "quote" else "Contact Enquiry"
+    safe_details = s.requirement_details.replace('<', '&lt;').replace('>', '&gt;').replace('\n', '<br/>')
+    return f"""
+    <!doctype html>
+    <html><body style="font-family: Arial, Helvetica, sans-serif; background:#FAF7F1; padding:24px; color:#111827;">
+      <table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;">
+        <tr><td style="background:#064E3B;padding:24px 32px;color:#ffffff;">
+          <div style="font-size:11px;letter-spacing:3px;color:#D4AF37;text-transform:uppercase;">Vistara Gifts</div>
+          <div style="font-size:22px;font-weight:700;margin-top:6px;">New {label}</div>
+        </td></tr>
+        <tr><td style="padding:28px 32px;">
+          <table width="100%" cellpadding="6" cellspacing="0" style="font-size:14px;color:#111827;">
+            <tr><td style="color:#6B7280;width:140px;">Name</td><td><strong>{s.full_name}</strong></td></tr>
+            <tr><td style="color:#6B7280;">Company</td><td>{s.company_name or '—'}</td></tr>
+            <tr><td style="color:#6B7280;">Email</td><td><a href="mailto:{s.email}" style="color:#064E3B;">{s.email}</a></td></tr>
+            <tr><td style="color:#6B7280;">Phone</td><td><a href="tel:{s.phone}" style="color:#064E3B;">{s.phone}</a></td></tr>
+            <tr><td style="color:#6B7280;">Source</td><td>{s.source}</td></tr>
+            <tr><td style="color:#6B7280;">Received</td><td>{s.created_at.strftime('%d %b %Y · %H:%M UTC')}</td></tr>
+          </table>
+          <div style="margin-top:24px;padding:16px;background:#FAF7F1;border-left:3px solid #D4AF37;border-radius:6px;">
+            <div style="font-size:11px;letter-spacing:2px;color:#064E3B;text-transform:uppercase;margin-bottom:8px;">Requirement</div>
+            <div style="font-size:14px;line-height:1.6;color:#111827;">{safe_details}</div>
+          </div>
+        </td></tr>
+        <tr><td style="background:#F9FAFB;padding:16px 32px;color:#6B7280;font-size:12px;border-top:1px solid #E5E7EB;">
+          Submitted via vistaragifts.com — reply directly to <strong>{s.email}</strong>.
+        </td></tr>
+      </table>
+    </body></html>
+    """
+
+
+async def _send_notification_email(submission: ContactSubmission) -> Optional[str]:
+    if not (RESEND_API_KEY and NOTIFICATION_EMAIL):
+        logger.info("Email notification skipped (missing RESEND_API_KEY or NOTIFICATION_EMAIL).")
+        return None
+    label = "Quote Request" if submission.source == "quote" else "Enquiry"
+    params = {
+        "from": f"Vistara Gifts <{SENDER_EMAIL}>",
+        "to": [NOTIFICATION_EMAIL],
+        "reply_to": submission.email,
+        "subject": f"New {label}: {submission.full_name}" + (f" — {submission.company_name}" if submission.company_name else ""),
+        "html": _build_email_html(submission),
+    }
+    try:
+        result = await asyncio.to_thread(resend.Emails.send, params)
+        email_id = result.get("id") if isinstance(result, dict) else None
+        logger.info(f"Notification email sent (id={email_id}) to {NOTIFICATION_EMAIL}")
+        return email_id
+    except Exception as exc:  # noqa: BLE001 - graceful fallback, never fail submission
+        logger.warning(f"Failed to send notification email: {exc}")
+        return None
+
+
 # ---------- Routes ----------
 @api_router.get("/")
 async def root():
@@ -53,7 +121,7 @@ async def root():
 
 @api_router.get("/health")
 async def health():
-    return {"status": "ok", "service": "vistara-gifts"}
+    return {"status": "ok", "service": "vistara-gifts", "email_configured": bool(RESEND_API_KEY and NOTIFICATION_EMAIL)}
 
 
 @api_router.post("/contact", response_model=ContactSubmission)
@@ -69,6 +137,10 @@ async def create_contact_submission(payload: ContactSubmissionCreate):
     doc = submission.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
     await db.contact_submissions.insert_one(doc)
+
+    # Fire email notification (non-blocking; never raises)
+    asyncio.create_task(_send_notification_email(submission))
+
     return submission
 
 
@@ -101,12 +173,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
 
 
 @app.on_event("shutdown")

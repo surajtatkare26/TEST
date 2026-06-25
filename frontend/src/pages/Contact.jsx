@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 import { submitContact } from "@/lib/api";
+import useSEO from "@/hooks/useSEO";
 
 const initialForm = {
   full_name: "",
@@ -21,6 +22,12 @@ export default function Contact() {
   const location = useLocation();
   const params = new URLSearchParams(location.search);
   const source = params.get("source") === "quote" ? "quote" : "contact";
+
+  useSEO({
+    title: "Contact Vistara Gifts | Corporate Gifting Enquiries India",
+    description: "Get a free quotation for corporate gifts, employee welcome kits, festive hampers and branded merchandise. Response within 24 hours. Call +91 99676 15796 or email connect@vistaragifts.com.",
+    canonicalPath: "/contact",
+  });
 
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
@@ -200,14 +207,14 @@ export default function Contact() {
                   <Phone className="w-5 h-5 text-[#D4AF37] mt-0.5" />
                   <div>
                     <div className="text-xs uppercase tracking-widest text-white/60">Phone</div>
-                    <a href="tel:+919876543210" className="hover:text-[#D4AF37]">+91 98765 43210</a>
+                    <a href="tel:+919967615796" className="hover:text-[#D4AF37]">+91 99676 15796</a>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <Mail className="w-5 h-5 text-[#D4AF37] mt-0.5" />
                   <div>
                     <div className="text-xs uppercase tracking-widest text-white/60">Email</div>
-                    <a href="mailto:info@vistaragifts.com" className="hover:text-[#D4AF37]">info@vistaragifts.com</a>
+                    <a href="mailto:connect@vistaragifts.com" className="hover:text-[#D4AF37]">connect@vistaragifts.com</a>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
@@ -234,23 +241,7 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Map */}
-      <section className="pb-20 bg-white" data-testid="contact-map-section">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-            <iframe
-              title="Vistara Gifts location"
-              src="https://www.google.com/maps?q=Goregaon+East,+Mumbai&output=embed"
-              width="100%"
-              height="420"
-              style={{ border: 0 }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              data-testid="contact-map"
-            />
-          </div>
-        </div>
-      </section>
+      {/* Map removed per client request */}
     </div>
   );
 }

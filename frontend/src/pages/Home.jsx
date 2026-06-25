@@ -8,6 +8,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CATALOGUE_PDF_URL } from "@/lib/api";
+import ClientLogos from "@/components/ClientLogos";
+import FAQSection from "@/components/FAQSection";
+import useSEO from "@/hooks/useSEO";
 
 const heroImg = "https://images.unsplash.com/photo-1760804876422-7efb73b58048?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHwzfHxwcmVtaXVtJTIwZ2lmdCUyMGJveHxlbnwwfHx8fDE3ODIzNjk1OTV8MA&ixlib=rb-4.1.0&q=85";
 
@@ -64,6 +67,11 @@ const categoryImages = {
 
 export default function Home() {
   const navigate = useNavigate();
+  useSEO({
+    title: "Vistara Gifts | Premium Corporate Gifting Solutions in India",
+    description: "Corporate gifting company offering customized employee welcome kits, branded merchandise, festive hampers and bulk corporate gifts. Pan India delivery, dedicated account managers, transparent pricing.",
+    canonicalPath: "/",
+  });
 
   return (
     <div data-testid="page-home">
@@ -128,9 +136,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ----------- CLIENT LOGOS ----------- */}
+      <ClientLogos />
+
       {/* ----------- WHY CHOOSE ----------- */}
-      <section className="py-20 md:py-28 bg-white" data-testid="section-why-choose">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-20 md:py-28 bg-white" data-testid="section-why-choose">        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="text-xs uppercase tracking-[0.22em] text-[#D4AF37] font-semibold">Why Choose Us</span>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-emerald-950 mt-3 tracking-tight">
@@ -252,9 +262,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ----------- FAQ ----------- */}
+      <FAQSection />
+
       {/* ----------- BOTTOM CTA ----------- */}
-      <section className="py-20 md:py-28 bg-[#FAF7F1]" data-testid="section-bottom-cta">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-20 md:py-28 bg-[#FAF7F1]" data-testid="section-bottom-cta">        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-emerald-950 tracking-tight">
             Looking for Corporate Gifting Solutions?
           </h2>

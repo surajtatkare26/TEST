@@ -1,6 +1,12 @@
 import LegalLayout from "@/components/LegalLayout";
+import useSEO from "@/hooks/useSEO";
 
 export default function Terms() {
+  useSEO({
+    title: "Terms & Conditions | Vistara Gifts",
+    description: "Terms governing the use of the Vistara Gifts website, quotations, orders, shipping and intellectual property.",
+    canonicalPath: "/terms-and-conditions",
+  });
   return (
     <LegalLayout
       eyebrow="Legal"
