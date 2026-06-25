@@ -11,4 +11,4 @@ export const api = axios.create({
 export const submitContact = (data) => api.post("/contact", data).then((r) => r.data);
 
 // Vistara Gifts catalogue PDF — 2026 edition
-export const CATALOGUE_PDF_URL = "https://customer-assets.emergentagent.com/job_vistara-gifts/artifacts/sf0hnyvi_VISTARA%20GIFTS%20CATLOUGE%202026.pdf";
+export const CATALOGUE_PDF_URL = "/DUMMY.pdf";
