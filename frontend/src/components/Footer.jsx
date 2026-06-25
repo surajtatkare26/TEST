@@ -81,7 +81,7 @@ export default function Footer() {
             </li>
             <li className="flex items-start gap-3">
               <MapPin className="w-4 h-4 text-[#D4AF37] mt-0.5" />
-              <span>204, Lotus Corporate Park,<br />Western Express Highway,<br />Goregaon East, Mumbai 400063</span>
+              <span>Worli, Mumbai</span>
             </li>
           </ul>
         </div>

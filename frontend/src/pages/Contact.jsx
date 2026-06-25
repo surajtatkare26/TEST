@@ -221,7 +221,7 @@ export default function Contact() {
                   <MapPin className="w-5 h-5 text-[#D4AF37] mt-0.5" />
                   <div>
                     <div className="text-xs uppercase tracking-widest text-white/60">Address</div>
-                    204, Lotus Corporate Park,<br />Western Express Highway,<br />Goregaon East, Mumbai 400063
+                    Worli, Mumbai
                   </div>
                 </li>
               </ul>
