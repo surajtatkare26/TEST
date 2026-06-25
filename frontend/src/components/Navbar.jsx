@@ -33,19 +33,13 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
-        <Link to="/" data-testid="nav-logo" className="flex items-center gap-3 group">
-          <span className="inline-flex items-center justify-center w-10 h-10 rounded-md bg-emerald-950 text-[#D4AF37] font-display text-xl font-bold shadow-sm group-hover:scale-105 transition-transform">
-            V
-          </span>
-          <div className="leading-tight">
-            <div className="font-display text-lg md:text-xl font-bold text-emerald-950 tracking-tight">
-              Vistara Gifts
-            </div>
-            <div className="text-[10px] md:text-[11px] uppercase tracking-[0.18em] text-gray-500">
-              Corporate Gifting
-            </div>
-          </div>
-        </Link>
+        <Link to="/" data-testid="nav-logo" className="flex items-center">
+  <img
+    src="/Ashland_4color_process.png"
+    alt="Vistara Gifts"
+    className="h-14 w-auto"
+  />
+</Link>
 
         {/* Desktop */}
         <nav className="hidden lg:flex items-center gap-1">
