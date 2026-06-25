@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { fetchSubmissions, fetchStats } from "@/lib/api";
+import { useAuth } from "@/contexts/AuthContext";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { RefreshCw, Mail, Phone, Building2, MessageSquare, Calendar } from "lucide-react";
+import { RefreshCw, Mail, Phone, Building2, MessageSquare, Calendar, LogOut, ShieldCheck } from "lucide-react";
 
 export default function Admin() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const [items, setItems] = useState([]);
   const [stats, setStats] = useState({ total: 0, quote: 0, contact: 0 });
   const [loading, setLoading] = useState(true);
@@ -18,25 +22,47 @@ export default function Admin() {
       setStats(s);
       setItems(list);
     } catch (e) {
+      const status = e?.response?.status;
+      if (status === 401) {
+        logout();
+        navigate("/admin/login", { replace: true });
+        return;
+      }
       setError("Failed to load submissions");
     } finally {
       setLoading(false);
     }
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); /* eslint-disable-next-line */ }, []);
+
+  const onLogout = () => {
+    logout();
+    navigate("/admin/login", { replace: true });
+  };
 
   return (
     <div data-testid="page-admin" className="min-h-screen bg-[#FAF7F1] py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
           <div>
-            <span className="text-xs uppercase tracking-[0.22em] text-[#D4AF37] font-semibold">Admin</span>
+            <span className="text-xs uppercase tracking-[0.22em] text-[#D4AF37] font-semibold">Admin Console</span>
             <h1 className="font-display text-3xl md:text-4xl font-bold text-emerald-950 mt-2">Submissions</h1>
+            {user && (
+              <div className="inline-flex items-center gap-2 mt-2 text-xs text-gray-500">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-950" />
+                Signed in as <span className="font-medium text-emerald-950">{user.email}</span>
+              </div>
+            )}
           </div>
-          <Button data-testid="admin-refresh" onClick={load} variant="outline" className="border-emerald-950/20 text-emerald-950">
-            <RefreshCw className="w-4 h-4 mr-2" /> Refresh
-          </Button>
+          <div className="flex gap-2">
+            <Button data-testid="admin-refresh" onClick={load} variant="outline" className="border-emerald-950/20 text-emerald-950">
+              <RefreshCw className="w-4 h-4 mr-2" /> Refresh
+            </Button>
+            <Button data-testid="admin-logout" onClick={onLogout} variant="outline" className="border-red-200 text-red-700 hover:bg-red-50">
+              <LogOut className="w-4 h-4 mr-2" /> Sign out
+            </Button>
+          </div>
         </div>
 
         <div className="grid grid-cols-3 gap-4 mb-8">
@@ -65,7 +91,7 @@ export default function Admin() {
             items.map((s) => (
               <Card key={s.id} data-testid={`submission-${s.id}`} className="p-6 bg-white border border-gray-100">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 flex-wrap">
                     <span className={`px-2.5 py-1 text-[10px] uppercase tracking-widest rounded-full ${s.source === "quote" ? "bg-[#D4AF37]/15 text-[#7a5e0a]" : "bg-emerald-950/10 text-emerald-950"}`}>{s.source}</span>
                     <h3 className="font-display text-lg font-semibold text-emerald-950">{s.full_name}</h3>
                     {s.company_name && <span className="text-sm text-gray-500 inline-flex items-center gap-1.5"><Building2 className="w-3.5 h-3.5" />{s.company_name}</span>}
