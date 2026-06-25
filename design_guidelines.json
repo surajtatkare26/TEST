@@ -1,0 +1,109 @@
+{
+  "theme": "light",
+  "archetype": "Archetype 5 (Luxury) mixed with Archetype 4 (Swiss/Corporate B2B)",
+  "global_styles": {
+    "background_color": "#FFFFFF",
+    "text_color": "#111827",
+    "accent_color": "#D4AF37",
+    "primary_brand_color": "#064E3B",
+    "font_family_heading": "Playfair Display, serif",
+    "font_family_body": "Manrope, sans-serif"
+  },
+  "color_palette": {
+    "primary": { "DEFAULT": "#064E3B", "foreground": "#FFFFFF", "hover": "#043B2C" },
+    "secondary": { "DEFAULT": "#D4AF37", "foreground": "#111827", "hover": "#C5A030" },
+    "background": "#FFFFFF",
+    "surface": "#F9FAFB",
+    "foreground": "#111827",
+    "muted": "#F3F4F6",
+    "muted_foreground": "#4B5563",
+    "border": "#E5E7EB",
+    "success": "#10B981",
+    "error": "#EF4444"
+  },
+  "typography_guidelines": {
+    "h1": "text-4xl sm:text-5xl lg:text-6xl font-serif text-emerald-950 tracking-tight leading-tight",
+    "h2": "text-3xl sm:text-4xl font-serif text-emerald-950 tracking-tight",
+    "h3": "text-xl sm:text-2xl font-serif text-gray-900",
+    "body": "text-base font-sans text-gray-600 leading-relaxed",
+    "small": "text-sm font-sans text-gray-500 uppercase tracking-widest",
+    "button": "text-base font-sans font-medium"
+  },
+  "spacing_and_layout": {
+    "section_padding": "py-16 md:py-24",
+    "container_max_width": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "grid_gaps": "gap-8 md:gap-12",
+    "border_radius": {
+      "cards": "rounded-xl",
+      "buttons": "rounded-md",
+      "images": "rounded-2xl"
+    }
+  },
+  "component_styles": {
+    "navigation": "sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100",
+    "button_primary": "bg-emerald-950 text-white hover:bg-emerald-900 shadow-sm transition-all duration-300",
+    "button_secondary": "bg-transparent border border-gray-300 text-gray-900 hover:border-emerald-950 hover:text-emerald-950 transition-all duration-300",
+    "button_accent": "bg-[#D4AF37] text-white hover:bg-[#C5A030] shadow-sm transition-all duration-300",
+    "card_default": "bg-white border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300",
+    "card_surface": "bg-gray-50 border border-gray-100 p-8 rounded-xl",
+    "input_fields": "w-full border-gray-300 rounded-md shadow-sm focus:border-emerald-950 focus:ring-emerald-950 bg-white px-4 py-3"
+  },
+  "motion_and_interactions": {
+    "scroll_animations": "Staggered fade-up for grid items and sections using framer-motion. Keep it professional, not overly bouncy.",
+    "hover_effects": "Cards subtly lift up by 4px (-translate-y-1) and shadow increases to shadow-md. Buttons scale slightly or shift background colors.",
+    "page_transitions": "Smooth opacity fade in for main content."
+  },
+  "image_urls": {
+    "hero": {
+      "url": "https://images.unsplash.com/photo-1760804876422-7efb73b58048?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHwzfHxwcmVtaXVtJTIwZ2lmdCUyMGJveHxlbnwwfHx8fDE3ODIzNjk1OTV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Elegant black box with gold lettering",
+      "category": "Hero Section Background / Split Image"
+    },
+    "categories": [
+      {
+        "id": "office_essentials",
+        "url": "https://images.unsplash.com/photo-1555212697-194d092e3b8f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwzfHxvZmZpY2UlMjBkZXNrJTIwYWNjZXNzb3JpZXN8ZW58MHx8fHwxNzgyMzY5NTk1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "brown and white wooden desk with chair and laptop"
+      },
+      {
+        "id": "notebooks_stationery",
+        "url": "https://images.pexels.com/photos/12914430/pexels-photo-12914430.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Minimalist mint green notebook and pen"
+      },
+      {
+        "id": "tech_accessories",
+        "url": "https://images.pexels.com/photos/48753/pexels-photo-48753.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Top-down view of an organized modern desk setup featuring Apple devices"
+      },
+      {
+        "id": "drinkware",
+        "url": "https://images.pexels.com/photos/6878196/pexels-photo-6878196.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "A warm cup of coffee beside a podcast planner"
+      },
+      {
+        "id": "festive_hampers",
+        "url": "https://images.pexels.com/photos/31651848/pexels-photo-31651848.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Luxurious red tea gift boxes arranged in an artistic pattern"
+      },
+      {
+        "id": "premium_executive",
+        "url": "https://images.pexels.com/photos/33202799/pexels-photo-33202799.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Elegant gift box featuring a red leather accessory"
+      }
+    ],
+    "industries_and_about": {
+      "corporate_office_1": "https://images.unsplash.com/photo-1686100511433-4691a531af33?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBjb3Jwb3JhdGUlMjBvZmZpY2V8ZW58MHx8fHwxNzgyMzY5NTk1fDA&ixlib=rb-4.1.0&q=85",
+      "corporate_office_2": "https://images.pexels.com/photos/13219418/pexels-photo-13219418.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use Playfair Display for all major headings and Manrope for body text. You will need to import these via Google Fonts in index.css or index.html.",
+    "Implement lucide-react for icons across the feature cards, process steps, and footer social links.",
+    "CRITICAL: Ensure all interactive elements (buttons, links, form fields, navigation items) have a data-testid attribute in kebab-case representing their role.",
+    "In the hero section, avoid dark overlays that cover the whole screen since the theme is light. Use a split layout with the text on the left and the hero image on the right, or an offset overlapping card.",
+    "For the 10 Product Categories, use a responsive grid layout. Use the provided image URLs for visual categories, placing text elegantly on top or below.",
+    "Use standard HTML/Tailwind forms for the Contact page but apply premium styling (proper padding, ring on focus, emerald border focus).",
+    "Keep backgrounds mostly #FFFFFF or #F9FAFB. Rely on #064E3B (Emerald) for trust signals, primary buttons, and footer. Use #D4AF37 (Gold) sparingly for small luxury accents like borders, active states, or small decorative lines.",
+    "Ensure the footer has a sophisticated, dark feel (bg-emerald-950 text-white) to provide closure to the page."
+  ]
+}
