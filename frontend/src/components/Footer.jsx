@@ -17,13 +17,13 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
         {/* Brand */}
         <div>
-          <div className="flex items-center gap-3 mb-4">
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-md bg-white/10 text-[#D4AF37] font-display text-xl font-bold">V</span>
-            <div>
-              <div className="font-display text-xl font-bold tracking-tight">Vistara Gifts</div>
-              <div className="text-[10px] uppercase tracking-[0.18em] text-white/60">Corporate Gifting</div>
-            </div>
-          </div>
+          <div className="mb-4">
+  <img
+    src="/Ashland_4color_process.png"
+    alt="Vistara Gifts"
+    className="h-16 w-auto"
+  />
+</div>
           <p className="text-sm text-white/70 leading-relaxed">
             Premium corporate gifting solutions trusted by HR teams, procurement leaders and marketing departments across India.
           </p>
